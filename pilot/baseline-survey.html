@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" prefix="as: https://www.w3.org/ns/activitystreams# dcterms: http://purl.org/dc/terms/ ldp: http://www.w3.org/ns/ldp# rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# schema: https://schema.org/ sh: http://www.w3.org/ns/shacl# xsd: http://www.w3.org/2001/XMLSchema#">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nanoarguments pilot: baseline survey</title>
+  <link href="https://dokie.li/media/css/basic.css" media="all" rel="stylesheet" />
+  <link href="https://dokie.li/media/css/dokieli.css" media="all" rel="stylesheet" />
+  <script src="https://dokie.li/scripts/dokieli.js"></script>
+</head>
+
+<body>
+  <main>
+    <article about="" dir="auto">
+      <h1 property="schema:name">Nanoarguments pilot: baseline survey</h1>
+
+      <details id="document-details" open="">
+        <summary>More details about this document</summary>
+        <dl id="document-published">
+          <dt>Published</dt>
+          <dd><time content="2026-11-19T12:00:00Z" datatype="xsd:dateTime" datetime="2026-11-19T12:00:00Z" property="schema:datePublished">2026-11-19</time></dd>
+        </dl>
+        <dl id="document-language">
+          <dt>Language</dt>
+          <dd><span content="en" lang="" property="dcterms:language" xml:lang="">English</span></dd>
+        </dl>
+        <dl id="document-type">
+          <dt>Document Type</dt>
+          <dd><a href="http://schema.org/Question" rel="rdf:type">Questionnaire</a></dd>
+        </dl>
+      </details>
+
+      <section class="questionnaire" id="questionnaire" rel="schema:hasPart" resource="#questionnaire">
+        <div datatype="rdf:HTML" property="schema:description"><p>A few questions about your background before the pilot starts. This takes about 2 minutes. Answers go into the pilot report without names.</p></div>
+        <dl class="questionnaire-inbox"><dt>Responses are sent to</dt><dd><a href="https://nanodash.net/inbox/" rel="ldp:inbox">https://nanodash.net/inbox/</a></dd></dl>
+        <form action="https://nanodash.net/inbox/" class="questionnaire-questions" method="post" rel="as:items">
+          <dl about="#field" class="questionnaire-question" id="field" typeof="as:Question" content="1" datatype="xsd:integer" property="sh:minCount"><dt class="questionnaire-question-text" id="field-text" property="as:name">What is your field or profession?</dt><dd><p class="questionnaire-hint">Write a short answer.</p><p><input aria-labelledby="field-text" class="questionnaire-control" id="field-input" name="field" required="" type="text" /></p></dd></dl>
+          <dl about="#role" class="questionnaire-question" id="role" typeof="as:Question" content="1" datatype="xsd:integer" property="sh:minCount"><dt class="questionnaire-question-text" id="role-text" property="as:name">What best describes your work?</dt><dd><p class="questionnaire-hint">Choose one.</p><ul rel="as:oneOf"><li about="#role-1" id="role-1" property="as:name" typeof="as:Note"><p><input aria-labelledby="role-1" class="questionnaire-control" id="role-1-input" name="role" required="" type="radio" value="#role-1" />Researcher</p></li><li about="#role-2" id="role-2" property="as:name" typeof="as:Note"><p><input aria-labelledby="role-2" class="questionnaire-control" id="role-2-input" name="role" required="" type="radio" value="#role-2" />Software developer</p></li><li about="#role-3" id="role-3" property="as:name" typeof="as:Note"><p><input aria-labelledby="role-3" class="questionnaire-control" id="role-3-input" name="role" required="" type="radio" value="#role-3" />Data steward or librarian</p></li><li about="#role-4" id="role-4" property="as:name" typeof="as:Note"><p><input aria-labelledby="role-4" class="questionnaire-control" id="role-4-input" name="role" required="" type="radio" value="#role-4" />Other</p></li></ul></dd></dl>
+          <dl about="#nanopubs" class="questionnaire-question" id="nanopubs" typeof="as:Question" content="1" datatype="xsd:integer" property="sh:minCount"><dt class="questionnaire-question-text" id="nanopubs-text" property="as:name">How familiar are you with nanopublications?</dt><dd><p class="questionnaire-hint">Choose one.</p><ul rel="as:oneOf"><li about="#nanopubs-1" id="nanopubs-1" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanopubs-1" class="questionnaire-control" id="nanopubs-1-input" name="nanopubs" required="" type="radio" value="#nanopubs-1" />New to them</p></li><li about="#nanopubs-2" id="nanopubs-2" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanopubs-2" class="questionnaire-control" id="nanopubs-2-input" name="nanopubs" required="" type="radio" value="#nanopubs-2" />I know what they are</p></li><li about="#nanopubs-3" id="nanopubs-3" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanopubs-3" class="questionnaire-control" id="nanopubs-3-input" name="nanopubs" required="" type="radio" value="#nanopubs-3" />I have published a few</p></li><li about="#nanopubs-4" id="nanopubs-4" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanopubs-4" class="questionnaire-control" id="nanopubs-4-input" name="nanopubs" required="" type="radio" value="#nanopubs-4" />I publish them regularly</p></li><li about="#nanopubs-5" id="nanopubs-5" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanopubs-5" class="questionnaire-control" id="nanopubs-5-input" name="nanopubs" required="" type="radio" value="#nanopubs-5" />I build tools for them</p></li></ul></dd></dl>
+          <dl about="#nanodash" class="questionnaire-question" id="nanodash" typeof="as:Question" content="1" datatype="xsd:integer" property="sh:minCount"><dt class="questionnaire-question-text" id="nanodash-text" property="as:name">How often do you use Nanodash?</dt><dd><p class="questionnaire-hint">Choose one.</p><ul rel="as:oneOf"><li about="#nanodash-1" id="nanodash-1" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanodash-1" class="questionnaire-control" id="nanodash-1-input" name="nanodash" required="" type="radio" value="#nanodash-1" />Never</p></li><li about="#nanodash-2" id="nanodash-2" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanodash-2" class="questionnaire-control" id="nanodash-2-input" name="nanodash" required="" type="radio" value="#nanodash-2" />I have tried it</p></li><li about="#nanodash-3" id="nanodash-3" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanodash-3" class="questionnaire-control" id="nanodash-3-input" name="nanodash" required="" type="radio" value="#nanodash-3" />Sometimes</p></li><li about="#nanodash-4" id="nanodash-4" property="as:name" typeof="as:Note"><p><input aria-labelledby="nanodash-4" class="questionnaire-control" id="nanodash-4-input" name="nanodash" required="" type="radio" value="#nanodash-4" />Regularly</p></li></ul></dd></dl>
+          <dl about="#discussion" class="questionnaire-question" id="discussion" typeof="as:Question"><dt class="questionnaire-question-text" id="discussion-text" property="as:name">Where do you usually discuss papers or claims with others?</dt><dd><p class="questionnaire-hint">Choose all that apply.</p><ul rel="as:anyOf"><li about="#discussion-1" id="discussion-1" property="as:name" typeof="as:Note"><p><input aria-labelledby="discussion-1" class="questionnaire-control" id="discussion-1-input" name="discussion" type="checkbox" value="#discussion-1" />Email</p></li><li about="#discussion-2" id="discussion-2" property="as:name" typeof="as:Note"><p><input aria-labelledby="discussion-2" class="questionnaire-control" id="discussion-2-input" name="discussion" type="checkbox" value="#discussion-2" />Chat (Slack, Matrix...)</p></li><li about="#discussion-3" id="discussion-3" property="as:name" typeof="as:Note"><p><input aria-labelledby="discussion-3" class="questionnaire-control" id="discussion-3-input" name="discussion" type="checkbox" value="#discussion-3" />Social media</p></li><li about="#discussion-4" id="discussion-4" property="as:name" typeof="as:Note"><p><input aria-labelledby="discussion-4" class="questionnaire-control" id="discussion-4-input" name="discussion" type="checkbox" value="#discussion-4" />Annotation tools (Hypothesis, dokieli...)</p></li><li about="#discussion-5" id="discussion-5" property="as:name" typeof="as:Note"><p><input aria-labelledby="discussion-5" class="questionnaire-control" id="discussion-5-input" name="discussion" type="checkbox" value="#discussion-5" />PubPeer or journal comments</p></li><li about="#discussion-6" id="discussion-6" property="as:name" typeof="as:Note"><p><input aria-labelledby="discussion-6" class="questionnaire-control" id="discussion-6-input" name="discussion" type="checkbox" value="#discussion-6" />Meetings or in person</p></li></ul></dd></dl>
+          <dl about="#hopes" class="questionnaire-question" id="hopes" typeof="as:Question"><dt class="questionnaire-question-text" id="hopes-text" property="as:name">What would you like to get out of the pilot?</dt><dd><p class="questionnaire-hint">Write your answer.</p><p><textarea aria-labelledby="hopes-text" class="questionnaire-control" id="hopes-input" name="hopes" rows="4"></textarea></p></dd></dl>
+          <p class="questionnaire-form-submit"><button type="submit">Submit</button></p>
+        </form>
+      </section>
+    </article>
+  </main>
+</body>
+
+</html>
