@@ -277,9 +277,9 @@
             </ul>
             <p>Limitations/gaps:</p>
             <p>PROV-O is generic by design. Its relations cover provenance broadly without committing to domain-specific
-              notions of derivation, evaluation, or implementation. The Nanoarguments model uses PROV-O for what it
-              covers (attribution, derivation, generation) and mints <code>na:tests</code> and
-              <code>na:implements</code> for the domain-specific relations PROV-O doesn't aim to provide (<a href="#relations-on-statements">Relations on statements</a>).</p>
+              notions of derivation or evaluation. The Nanoarguments model uses PROV-O for what it
+              covers (attribution, derivation, generation) and mints <code>na:tests</code>
+              for the domain-specific relation PROV-O doesn't aim to provide (<a href="#relations-on-statements">Relations on statements</a>).</p>
             <p>The nanopublication network uses PROV-O conventions specific to its own structure; this specification
               follows those conventions (<a href="#provenance-and-authorship">Provenance and authorship</a>) per the nanopublication guidelines.</p>
           </section>
@@ -728,16 +728,6 @@ sub:annot a oa:Annotation ;
             </ul>
 
             </section>
-            <section id="context-minted-in-na" rel="schema:hasPart" resource="#context-minted-in-na" inlist>
-            <h5>Minted in na:</h5>
-            <ul>
-              <li><code>na:implements</code>: the subject is a concrete realization of the target specification. A
-                protocol implements a method; an experimental procedure implements a study design; a piece of code
-                implements an algorithm. Distinct from <code>prov:wasDerivedFrom</code> (which is about derivation, not
-                realization) and from <code>sio:realizes</code> (which relates a process to a realizable entity rather
-                than two informational entities). (Proposed; pending pilot confirmation.)</li>
-            </ul>
-            </section>
           </section>
 
           <section id="relations-from-other-layers" rel="schema:hasPart" resource="#relations-from-other-layers" inlist>
@@ -1148,10 +1138,10 @@ sub:pubinfo {
 }</code></pre>
             <p>Find scientific reasoning chains:</p>
             <pre><code>SELECT ?contribution ?type ?predecessor ?relation WHERE {
-  ?contribution (prov:wasDerivedFrom|na:tests|na:implements)+ &lt;HYPOTHESIS_IRI&gt; ;
+  ?contribution (prov:wasDerivedFrom|na:tests)+ &lt;HYPOTHESIS_IRI&gt; ;
                 a ?type ;
                 ?relation ?predecessor .
-  FILTER (?relation IN (prov:wasDerivedFrom, na:tests, na:implements))
+  FILTER (?relation IN (prov:wasDerivedFrom, na:tests))
   FILTER (?type IN (sio:hypothesis, sio:evidence, sio:argument, schema:Statement))
 }</code></pre>
             <p>Implementations are expected to provide query templates of this shape in the templates and query patterns
