@@ -196,6 +196,62 @@
           </div>
         </section>
 
+        <section class="slide" id="model" inlist="" rel="schema:hasPart" resource="#model" typeof="bibo:Slide">
+          <h2 property="schema:name">How it's modelled: contributions</h2>
+          <div datatype="rdf:HTML" property="schema:description">
+            <dl>
+              <dt>Contributions</dt>
+              <dd><code>schema:Statement</code> or <code>schema:Question</code>, text in <code>rdf:value</code>, optionally typed as SIO hypothesis, evidence or argument</dd>
+              <dt>Stances</dt>
+              <dd>CiTO: <code>supports</code>, <code>disputes</code>, <code>extends</code>, <code>agreesWith</code>, <code>qualifies</code>, plus <code>na:tests</code></dd>
+              <dt>Threading</dt>
+              <dd><code>as:inReplyTo</code></dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="slide" id="model-context" inlist="" rel="schema:hasPart" resource="#model-context" typeof="bibo:Slide">
+          <h2 property="schema:name">How it's modelled: context</h2>
+          <div datatype="rdf:HTML" property="schema:description">
+            <dl>
+              <dt>Evidence</dt>
+              <dd><code>cito:citesAsEvidence</code>, <code>cito:usesDataFrom</code>, <code>prov:wasDerivedFrom</code></dd>
+              <dt>Anchoring</dt>
+              <dd>Web Annotation with text quote selectors</dd>
+              <dt>Provenance</dt>
+              <dd>PROV-O and nanopub conventions, authors by ORCID</dd>
+            </dl>
+            <p><a href="https://knowledgepixels.com/nanoarguments/model.html">Model</a>, <a href="https://knowledgepixels.com/nanoarguments/templates.html">templates</a>, <a href="https://knowledgepixels.com/nanoarguments/queries.html">queries</a></p>
+          </div>
+        </section>
+
+        <section class="slide" id="reply-in-rdf" inlist="" rel="schema:hasPart" resource="#reply-in-rdf" typeof="bibo:Slide">
+          <h2 property="schema:name">A reply in RDF</h2>
+          <div datatype="rdf:HTML" property="schema:description">
+            <p>The assertion graph of a nanopub disputing a claim:</p>
+            <pre><code>sub:statement a schema:Statement ;
+  rdf:value "Better explained by a desire for human attention." ;
+  cito:disputes &lt;https://w3id.org/np/RA.../claim&gt; ;
+  as:inReplyTo  &lt;https://w3id.org/np/RA.../claim&gt; ;
+  cito:citesAsEvidence &lt;https://doi.org/...&gt; .</code></pre>
+            <p>The target only needs an IRI. It can be a claim from any tool.</p>
+          </div>
+        </section>
+
+        <section class="slide" id="anchored" inlist="" rel="schema:hasPart" resource="#anchored" typeof="bibo:Slide">
+          <h2 property="schema:name">Anchored to a web page</h2>
+          <div datatype="rdf:HTML" property="schema:description">
+            <p>The same kind of statement, as the body of an annotation on a passage:</p>
+            <pre><code>sub:annotation a oa:Annotation ;
+  oa:hasBody   sub:statement ;
+  oa:hasTarget [ a oa:SpecificResource ;
+    oa:hasSource &lt;https://example.org/cat-study&gt; ;
+    oa:hasSelector [ a oa:TextQuoteSelector ;
+      oa:exact "three cats were observed" ] ] .</code></pre>
+            <p>This is what dokieli publishes.</p>
+          </div>
+        </section>
+
         <section class="slide" id="example" inlist="" rel="schema:hasPart" resource="#example" typeof="bibo:Slide">
           <h2 property="schema:name">An example</h2>
           <div datatype="rdf:HTML" property="schema:description">
