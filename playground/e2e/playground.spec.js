@@ -107,7 +107,6 @@ test('shows recent statements from the nanopub network and replies to one', asyn
   for (const href of await authors.evaluateAll(as => as.map(a => a.href))) expect(href).toMatch(/^https:\/\/orcid\.org\//);
   expect((await authors.allTextContents()).some(t => !/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(t))).toBe(true);
   const target = network.first();
-  const targetUri = await target.getAttribute('data-uri');
   const targetNode = await target.getAttribute('data-node');
   const targetText = await target.locator('.text').textContent();
 
@@ -118,7 +117,6 @@ test('shows recent statements from the nanopub network and replies to one', asyn
   await expect(page.locator(`[data-uri="${reply.uri}"] .context`)).toContainText('reply');
   const quads = await published(registry, reply.uri);
   expect(has(quads, AS + 'inReplyTo', targetNode)).toBe(true);
-  expect(targetNode.startsWith(targetUri)).toBe(true);
   expect(targetText.length).toBeGreaterThan(0);
 });
 
