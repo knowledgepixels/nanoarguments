@@ -41,7 +41,7 @@
         <h2>The queries</h2>
 
         <section id="q-evidence" rel="schema:hasPart" resource="#q-evidence" inlist>
-          <h3>Evidence for a claim</h3>
+          <h3>Stances on a claim</h3>
           <p>This query lists the contributions that take a stance on a claim (supporting, opposing, others). The parameter is <code>claim</code>.</p>
           <pre><code>prefix np: &lt;http://www.nanopub.org/nschema#&gt;
 prefix npa: &lt;http://purl.org/nanopub/admin/&gt;
@@ -54,39 +54,38 @@ prefix sio: &lt;http://semanticscience.org/resource/&gt;
 prefix na: &lt;https://w3id.org/nanoarguments/&gt;
 prefix schema: &lt;https://schema.org/&gt;
 
-select distinct ?evidence_iri ?evidence_iri_label ?stance ?stance_label ?user_iri where {
-  # Stance, label and group: 1 supporting, 2 opposing, 3 other.
-  values (?rel ?relLabel ?group) {
-    (cito:supports "supports" "1")
-    (cito:agreesWith "agrees with" "1")
-    (cito:extends "extends" "1")
-    (cito:disputes "disputes" "2")
-    (cito:critiques "critiques" "2")
-    (cito:corrects "corrects" "2")
-    (cito:qualifies "qualifies" "3")
-    (cito:discusses "discusses" "3")
-    (na:tests "tests" "3")
-  }
+select distinct ?contribution_iri ?contribution_iri_label ?stance ?stance_label ?type ?user_iri where {
   graph npa:graph {
     ?np np:hasAssertion ?a ; np:hasProvenance ?p ;
         npa:hasValidSignatureForPublicKeyHash ?pubkey .
     filter not exists { ?inv npx:invalidates ?np ; npa:hasValidSignatureForPublicKeyHash ?pubkey . }
   }
   graph ?a {
-    { ?evidence_iri a schema:Statement } union { ?evidence_iri a sio:SIO_001394 }
-    { ?evidence_iri ?rel ?_claim_iri . }
+    { ?contribution_iri a schema:Statement } union { ?contribution_iri a schema:Question } union { ?contribution_iri a sio:SIO_001394 }
+    { ?contribution_iri ?rel ?_claim_iri . }
     union
-    { ?evidence_iri ?rel ?spec . ?spec oa:hasSource ?_claim_iri . }
-    optional { ?evidence_iri rdf:value ?text }
+    { ?contribution_iri ?rel ?spec . ?spec oa:hasSource ?_claim_iri . }
+    optional { ?contribution_iri rdf:value ?text }
   }
+  # any CiTO relation or na:tests, except the citation-style ones
+  filter(strstarts(str(?rel), str(cito:)) || ?rel = na:tests)
+  bind(replace(str(?rel), "^.*/", "") as ?relName)
+  filter(!regex(?relName, "^(cites|uses|obtains|includes|containsAssertionFrom|compiles|credits|linksTo)"))
+  # group: 1 supporting, 2 opposing, 3 other
+  bind(if(?relName in ("supports", "agreesWith", "confirms", "extends"), "1",
+       if(?relName in ("disputes", "disagreesWith", "refutes", "critiques", "corrects", "derides", "ridicules", "retracts"), "2", "3")) as ?group)
+  bind(lcase(replace(?relName, "([a-z])([A-Z])", "$1 $2")) as ?relLabel)
+  bind(if(exists { graph ?a { ?contribution_iri a sio:SIO_001394 } }, "evidence",
+       if(exists { graph ?a { ?contribution_iri a schema:Question } }, "question", "statement")) as ?type)
   optional { graph ?p { ?a prov:wasAttributedTo ?user_iri } }
   bind(concat(if(?group = "1", "✓ ", if(?group = "2", "✗ ", "· ")), ?relLabel) as ?stance)
   bind(if(?group = "1", "#1a7f37", if(?group = "2", "#d1242f", "#57606a")) as ?stancecolour)
-  bind(concat("&lt;svg width='110' height='16' viewBox='0 0 110 16'&gt;&lt;text x='0' y='12' font-size='12' font-weight='500' fill='", ?stancecolour, "'&gt;", ?stance, "&lt;/text&gt;&lt;/svg&gt;") as ?stance_label)
-  bind(?text as ?evidence_iri_label)
+  bind(if(7 * strlen(?stance) &gt; 110, 7 * strlen(?stance), 110) as ?width)
+  bind(concat("&lt;svg width='", str(?width), "' height='16' viewBox='0 0 ", str(?width), " 16'&gt;&lt;text x='0' y='12' font-size='12' font-weight='500' fill='", ?stancecolour, "'&gt;", ?stance, "&lt;/text&gt;&lt;/svg&gt;") as ?stance_label)
+  bind(?text as ?contribution_iri_label)
 }
-order by ?group ?relLabel ?evidence_iri_label</code></pre>
-          <p class="artifact-links">Published: <a href="https://w3id.org/np/RAz18A-jg43aKKd5KEsYfYjqwjbwEnMpO74jOsAtKBhno/get-evidence-for-claim"><code>RAz18A-j…/get-evidence-for-claim</code></a></p>
+order by ?group ?relLabel ?contribution_iri_label</code></pre>
+          <p class="artifact-links">Published: <a href="https://w3id.org/np/RA4JC506KDLguzLtF0oehl4nknjIDu6MmeSzTlua9nWII/get-stances-on-claim"><code>RA4JC506…/get-stances-on-claim</code></a></p>
         </section>
 
         <section id="q-thread" rel="schema:hasPart" resource="#q-thread" inlist>
@@ -223,7 +222,7 @@ select distinct ?content where {
         <table>
           <thead><tr><th>Query</th><th>Parameter</th><th>IRI</th></tr></thead>
           <tbody>
-            <tr><td>Evidence for a claim</td><td><code>claim</code></td><td><a href="https://w3id.org/np/RAz18A-jg43aKKd5KEsYfYjqwjbwEnMpO74jOsAtKBhno/get-evidence-for-claim"><code>RAz18A-jg43aKKd5KEsYfYjqwjbwEnMpO74jOsAtKBhno/get-evidence-for-claim</code></a></td></tr>
+            <tr><td>Stances on a claim</td><td><code>claim</code></td><td><a href="https://w3id.org/np/RA4JC506KDLguzLtF0oehl4nknjIDu6MmeSzTlua9nWII/get-stances-on-claim"><code>RA4JC506KDLguzLtF0oehl4nknjIDu6MmeSzTlua9nWII/get-stances-on-claim</code></a></td></tr>
             <tr><td>Thread under a contribution</td><td><code>resource</code></td><td><a href="https://w3id.org/np/RAhdldevdeHe4nb9fM3CKA_cUnufQPq_xj4fuRyjTkq1o/get-thread"><code>RAhdldevdeHe4nb9fM3CKA_cUnufQPq_xj4fuRyjTkq1o/get-thread</code></a></td></tr>
             <tr><td>Reasoning chain for a claim</td><td><code>claim</code></td><td><a href="https://w3id.org/np/RAEdY3FEckI128K5q45heT-s7hKf56cY9qDrg7vrtVQyc/get-reasoning-chain"><code>RAEdY3FEckI128K5q45heT-s7hKf56cY9qDrg7vrtVQyc/get-reasoning-chain</code></a></td></tr>
             <tr><td>Claim actions</td><td><code>claim</code></td><td><a href="https://w3id.org/np/RAAUyGrveQskf4fnfZCH89fqsbyl8j7id6T9zaFCZUiAI/get-claim-actions"><code>RAAUyGrveQskf4fnfZCH89fqsbyl8j7id6T9zaFCZUiAI/get-claim-actions</code></a></td></tr>
